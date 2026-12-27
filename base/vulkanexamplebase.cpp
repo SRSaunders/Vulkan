@@ -264,7 +264,9 @@ VkPipelineShaderStageCreateInfo VulkanExampleBase::loadShader(std::string fileNa
 #else
 	shaderStage.module = vks::tools::loadShader(fileName.c_str(), device);
 #endif
-	assert(shaderStage.module != VK_NULL_HANDLE);
+	if (shaderStage.module == VK_NULL_HANDLE) {
+		vks::tools::exitFatal("Could not load shader " + fileName + ". Make sure the shaders folder is accessible and that the sample has shaders for the selected shading language (" + shaderDir + ").", -1);
+	}
 	shaderModules.push_back(shaderStage.module);
 	return shaderStage;
 }
